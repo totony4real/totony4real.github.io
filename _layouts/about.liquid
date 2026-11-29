@@ -10,7 +10,7 @@ layout: default
   <article>
     <section class="climate-hero" aria-label="Research overview">
       <div class="climate-hero__copy">
-        <p class="climate-hero__eyebrow">AI for climate</p>
+        <p class="climate-hero__eyebrow">Probabilistic machine learning</p>
         <header class="post-header climate-hero__header">
           <h1 class="post-title">
             {% if site.title == 'blank' %}
@@ -45,12 +45,13 @@ layout: default
             <div class="more-info">{{ page.profile.more_info }}</div>
           {% endif %}
           <div class="climate-profile-card__meta">
-            <span>remote sensing</span>
-            <span>machine learning</span>
-            <span>statistical learning</span>
+            <span>Bayesian inference</span>
+            <span>Gaussian processes</span>
+            <span>diffusion models</span>
+            <span>uncertainty quantification</span>
           </div>
           <div class="climate-profile-card__status" aria-hidden="true">
-            <span>polar regions</span>
+            <span>remote sensing</span>
             <span>sea ice</span>
           </div>
         </aside>
@@ -59,72 +60,120 @@ layout: default
       <div class="climate-theme-grid" aria-label="Research themes">
         <article class="climate-theme-card">
           <span>01</span>
-          <strong>ML for Climate</strong>
-          <p>models for noisy geophysical data</p>
+          <strong>Probabilistic ML</strong>
+          <p>Bayesian inference and Gaussian processes</p>
         </article>
         <article class="climate-theme-card">
           <span>02</span>
-          <strong>Polar Observation</strong>
-          <p>sea-ice signals from satellites</p>
+          <strong>Generative Models</strong>
+          <p>diffusion models for inverse problems</p>
         </article>
         <article class="climate-theme-card">
           <span>03</span>
-          <strong>Climate Inference</strong>
-          <p>downscaling and inverse problems</p>
+          <strong>Earth Observation</strong>
+          <p>sea ice, ocean and weather from sparse data</p>
         </article>
       </div>
     </section>
 
     <div class="climate-sections">
-    <!-- News -->
-    {% if page.news and site.announcements and site.announcements.enabled %}
-      <section class="climate-section climate-section--updates">
+      <!-- Projects -->
+      <section class="climate-section climate-section--projects" id="projects">
         <div class="climate-section__head">
-          <p class="climate-section__label">field log</p>
+          <p class="climate-section__label">research</p>
           <h2>
-            <a href="{{ '/news/' | relative_url }}" style="color: inherit">recent updates</a>
+            <a href="#projects" style="color: inherit">projects</a>
           </h2>
         </div>
-        {% include news.liquid limit=true %}
-      </section>
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if site.latest_posts and site.latest_posts.enabled %}
-      <section class="climate-section">
-        <p class="climate-section__label">latest notes</p>
-        <h2>
-          <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-        </h2>
-        {% include latest_posts.liquid %}
-      </section>
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <section class="climate-section climate-section--outputs">
-        <div class="climate-section__head">
-          <p class="climate-section__label">selected outputs</p>
-          <h2>
-            <a href="{{ '/publications/' | relative_url }}" style="color: inherit">research work</a>
-          </h2>
+        <div class="climate-project-grid">
+          <article class="climate-project">
+            <div class="climate-project__meta">ICLR 2025 · first author</div>
+            <h3>Deep Random Features</h3>
+            <p>
+              A scalable approximation to deep Gaussian processes, built from layers of random features and trained with
+              mini-batches. It turns millions of scattered satellite observations into continuous global maps with
+              uncertainty, using random features designed for the sphere.
+            </p>
+            <div class="climate-project__links">
+              <a href="https://openreview.net/forum?id=OD1MV7vf41">paper</a>
+              <a href="https://arxiv.org/abs/2412.11350">arXiv</a>
+              <a href="https://github.com/totony4real/DeepRandomFeatures">code</a>
+            </div>
+          </article>
+          <article class="climate-project">
+            <div class="climate-project__meta">Under review · first author</div>
+            <h3>Rolling Diffusion Data Assimilation</h3>
+            <p>
+              A Bayesian filtering method that uses a rolling diffusion model as the forecaster and guides its denoising
+              with sparse, noisy observations as they arrive. Editable history blocks revise past states when new evidence
+              comes in, with theory relating the result to the exact filtering distribution.
+            </p>
+          </article>
+          <article class="climate-project">
+            <div class="climate-project__meta">Frontiers in Remote Sensing 2024 · first author</div>
+            <h3>Sea-Ice Classification from Sentinel-3</h3>
+            <p>
+              Classifies each pixel of Sentinel-3 optical imagery as sea ice or lead (a crack of open water), with labels
+              from the radar altimeter on the same satellite instead of manual labelling. Compares Vision Transformers,
+              CNNs and classical methods under label noise.
+            </p>
+            <div class="climate-project__links">
+              <a href="https://www.frontiersin.org/articles/10.3389/frsen.2024.1401653/full">paper</a>
+              <a href="https://github.com/totony4real/Vit-Sea-ice-and-lead-classifier">code</a>
+            </div>
+          </article>
         </div>
-        {% include selected_papers.liquid %}
       </section>
-    {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social climate-social">
-        <div class="contact-icons">{% include social.liquid %}</div>
+      <!-- News -->
+      {% if page.news and site.announcements and site.announcements.enabled %}
+        <section class="climate-section climate-section--updates">
+          <div class="climate-section__head">
+            <p class="climate-section__label">field log</p>
+            <h2>
+              <a href="{{ '/news/' | relative_url }}" style="color: inherit">recent updates</a>
+            </h2>
+          </div>
+          {% include news.liquid limit=true %}
+        </section>
+      {% endif %}
 
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
+      <!-- Latest posts -->
+      {% if site.latest_posts and site.latest_posts.enabled %}
+        <section class="climate-section">
+          <p class="climate-section__label">latest notes</p>
+          <h2>
+            <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+          </h2>
+          {% include latest_posts.liquid %}
+        </section>
+      {% endif %}
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
+      <!-- Selected papers -->
+      {% if page.selected_papers %}
+        <section class="climate-section climate-section--outputs">
+          <div class="climate-section__head">
+            <p class="climate-section__label">selected outputs</p>
+            <h2>
+              <a href="{{ '/publications/' | relative_url }}" style="color: inherit">research work</a>
+            </h2>
+          </div>
+          {% include selected_papers.liquid %}
+        </section>
+      {% endif %}
+
+      <!-- Social -->
+      {% if page.social %}
+        <div class="social climate-social">
+          <div class="contact-icons">{% include social.liquid %}</div>
+
+          <div class="contact-note">{{ site.contact_note }}</div>
+        </div>
+      {% endif %}
+
+      {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
+        {% include newsletter.liquid center=true %}
+      {% endif %}
     </div>
   </article>
 </div>

@@ -214,10 +214,7 @@
 
     hints.forEach((hint, index) => {
       ctx.save();
-      ctx.translate(
-        hint.x + Math.sin(time * 0.16 + index) * width * 0.018,
-        hint.y + Math.cos(time * 0.12 + index) * height * 0.018,
-      );
+      ctx.translate(hint.x + Math.sin(time * 0.16 + index) * width * 0.018, hint.y + Math.cos(time * 0.12 + index) * height * 0.018);
       ctx.rotate(time * 0.04 * (index === 0 ? 1 : -1));
       ctx.strokeStyle = palette.vortex;
       ctx.lineWidth = 0.8;
