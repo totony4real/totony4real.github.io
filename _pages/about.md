@@ -20,6 +20,6 @@ social: true # includes social icons at the bottom of the page
 
 I am currently a PhD student in the [Data Intensive Science CDT](https://www.ucl.ac.uk/data-intensive-science-industry) at University College London (UCL). I’m supervised by **Dr Michel Tsamados**, **Dr Rosemary Willatt** and **Dr So Takao**.
 
-Before my PhD, I completed my undergraduate degree in the Department of Statistical Science at UCL. My undergraduate thesis is about **Graph-Based Semi-Supervised Learning with (Bi-) Harmonic Functions and Gaussian Random Fields**.
+Before my PhD, I completed my undergraduate degree in the Department of Statistical Science at UCL. My undergraduate thesis is about **Graph-Based Semi-Supervised Learning with (Bi-) Harmonic Functions and Gaussian Random Fields**. It included **active learning**: choosing which labels to query gave higher accuracy with fewer labels than random querying.
 
 My research is in **probabilistic machine learning**. I work on **Bayesian inference** and **generative models** for inverse problems in physical systems: scalable **Gaussian processes**, **diffusion models** and **data assimilation**. These methods learn from sparse, noisy observations and quantify uncertainty, with applications in polar satellite observation, weather and climate.

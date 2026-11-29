@@ -50,10 +50,6 @@ layout: default
             <span>diffusion models</span>
             <span>uncertainty quantification</span>
           </div>
-          <div class="climate-profile-card__status" aria-hidden="true">
-            <span>remote sensing</span>
-            <span>sea ice</span>
-          </div>
         </aside>
       {% endif %}
 
@@ -90,9 +86,10 @@ layout: default
             <div class="climate-project__meta">ICLR 2025 · first author</div>
             <h3>Deep Random Features</h3>
             <p>
-              A scalable approximation to deep Gaussian processes, built from layers of random features and trained with
-              mini-batches. It turns millions of scattered satellite observations into continuous global maps with
-              uncertainty, using random features designed for the sphere.
+              A Bayesian model that predicts unobserved values, with uncertainty, from sparse and noisy observations. It
+              approximates a deep Gaussian process with layers of random features, so it scales to millions of points.
+              Uncertainty comes from variational inference and deep ensembles, and is checked with proper scoring rules
+              (NLPD, CRPS). Applied to satellite altimetry data.
             </p>
             <div class="climate-project__links">
               <a href="https://openreview.net/forum?id=OD1MV7vf41">paper</a>
@@ -104,9 +101,10 @@ layout: default
             <div class="climate-project__meta">Under review · first author</div>
             <h3>Rolling Diffusion Data Assimilation</h3>
             <p>
-              A Bayesian filtering method that uses a rolling diffusion model as the forecaster and guides its denoising
-              with sparse, noisy observations as they arrive. Editable history blocks revise past states when new evidence
-              comes in, with theory relating the result to the exact filtering distribution.
+              Sequential Bayesian inference (filtering) for nonlinear state-space models, using a rolling diffusion model
+              as the learned prior. Each time new observations arrive it updates the posterior, and it also revises
+              earlier estimates when later evidence changes them. Backed by a bound on the distance to the exact filtering
+              distribution, and compared with ensemble Kalman and particle filters.
             </p>
           </article>
           <article class="climate-project">
@@ -114,8 +112,8 @@ layout: default
             <h3>Sea-Ice Classification from Sentinel-3</h3>
             <p>
               Classifies each pixel of Sentinel-3 optical imagery as sea ice or lead (a crack of open water), with labels
-              from the radar altimeter on the same satellite instead of manual labelling. Compares Vision Transformers,
-              CNNs and classical methods under label noise.
+              from the radar altimeter on the same satellite instead of manual labelling. Benchmarks Vision Transformers,
+              CNNs and classical methods, and shows that held-out accuracy alone can mislead when the labels are noisy.
             </p>
             <div class="climate-project__links">
               <a href="https://www.frontiersin.org/articles/10.3389/frsen.2024.1401653/full">paper</a>
