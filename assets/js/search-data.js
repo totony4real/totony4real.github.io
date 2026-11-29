@@ -386,6 +386,15 @@ ninja.data = [{
           section: "News",},{id: "news-a-new-paper-deep-random-features-for-scalable-interpolation-of-spatiotemporal-data-got-accepted-at-iclr-2025",
           title: 'A new paper ‘Deep Random Features for Scalable Interpolation of Spatiotemporal Data’ got...',
           description: "",
+          section: "News",},{id: "news-i-presented-deep-random-features-for-scalable-interpolation-of-spatiotemporal-data-at-iclr-2025-in-singapore",
+          title: 'I presented ‘Deep Random Features for Scalable Interpolation of Spatiotemporal Data’ at ICLR...',
+          description: "",
+          section: "News",},{id: "news-i-presented-my-work-at-the-esa-living-planet-symposium-2025-in-vienna-austria",
+          title: 'I presented my work at the ESA Living Planet Symposium 2025 in Vienna,...',
+          description: "",
+          section: "News",},{id: "news-i-joined-fathom-swiss-re-in-london-as-a-machine-learning-research-intern",
+          title: 'I joined Fathom (Swiss Re) in London as a Machine Learning Research Intern....',
+          description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
           description: "with background image",
@@ -437,6 +446,20 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("mailto:%77%65%69%62%69%6E.%63%68%65%6E.%32%33@%75%63%6C.%61%63.%75%6B", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/totony4real", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/weibin-tony-c-b6b1031b8", "_blank");
         },
       },{
         id: 'social-scholar',
