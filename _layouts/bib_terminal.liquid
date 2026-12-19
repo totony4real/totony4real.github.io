@@ -1,0 +1,48 @@
+---
+---
+<!-- One publication on the terminal-style homepage: venue, title, all authors, links. -->
+<div class="pub">
+  <span class="v">
+    {%- if entry.venue -%}
+      {{ entry.venue }}
+    {%- elsif entry.journal -%}
+      {{ entry.journal }}
+    {%- else -%}
+      {{ entry.booktitle }}
+    {%- endif -%}
+  </span>
+  <span class="t">{{ entry.title }}</span>
+  <span class="a">
+    {%- assign shared = false -%}
+    {%- for author in entry.author_array -%}
+      {%- if author.last contains '*' -%}
+        {%- assign shared = true -%}
+      {%- endif -%}
+      {%- assign last_clean = author.last | remove: '*' -%}
+      {%- capture name -%}
+        {{ author.first }} {% if author.prefix and author.prefix != '' %}{{ author.prefix }} {% endif %}{{ author.last }}
+      {%- endcapture -%}
+      {%- if site.scholar.last_name contains last_clean and site.scholar.first_name contains author.first -%}
+        <b>{{ name | strip }}</b>
+      {%- else -%}
+        {{ name | strip }}
+      {%- endif -%}
+      {%- unless forloop.last -%}, {% endunless -%}
+    {%- endfor -%}
+    {%- if shared %} &nbsp;(* equal contribution){% endif -%}
+  </span>
+  <span class="l">
+    {%- if entry.html -%}
+      <a href="{{ entry.html }}">[paper]</a>
+    {%- endif -%}
+    {%- if entry.arxiv -%}
+      <a href="https://arxiv.org/abs/{{ entry.arxiv }}">[arxiv]</a>
+    {%- endif -%}
+    {%- if entry.code -%}
+      <a href="{{ entry.code }}">[code]</a>
+    {%- endif -%}
+    {%- unless entry.html or entry.arxiv or entry.code -%}
+      <span>[paper: soon]</span>
+    {%- endunless -%}
+  </span>
+</div>

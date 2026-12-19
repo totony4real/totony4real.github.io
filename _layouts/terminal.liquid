@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <!--
+    Homepage in terminal style. A page of its own: it does not use the theme's navbar, footer or stylesheets.
+    Text: _pages/about.md. Selected work: _data/selected_work.yml. Publications: _bibliography/papers.bib.
+    News: _news/. Styles, font and the animated scenes: assets/terminal/.
+  -->
+  <head>
+    {% include metadata.liquid %}
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+    >
+    <link rel="preload" href="{{ '/assets/terminal/paper-mono-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/terminal/terminal.css' | relative_url | bust_file_cache }}">
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="me" href="{{ '/' | relative_url }}">weibin@ucl:~</a>
+        <nav>
+          <a class="on" href="{{ '/' | relative_url }}">[about]</a>
+          <a href="#publications">[publications]</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="cmd"><span class="ps">$</span>whoami</p>
+            <h1 class="name">
+              {{ site.first_name }}
+              {{ site.last_name }}
+            </h1>
+            <p class="role">{{ page.subtitle }}</p>
+
+            <p class="cmd"><span class="ps">$</span>cat about.txt</p>
+            <div class="bio">{{ content }}</div>
+
+            <p class="cmd"><span class="ps">$</span>ls links/</p>
+            <p class="links">
+              {% assign socials = site.data.socials %}
+              {% if socials.email %}
+                <a href="mailto:{{ socials.email | encode_email }}">[email]</a>
+              {% endif %}
+              {% if socials.scholar_userid %}
+                <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">[scholar]</a>
+              {% endif %}
+              {% if socials.github_username %}
+                <a href="https://github.com/{{ socials.github_username }}">[github]</a>
+              {% endif %}
+              {% if socials.linkedin_username %}
+                <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}">[linkedin]</a>
+              {% endif %}
+            </p>
+          </div>
+          {% if page.profile.home_image %}
+            <figure class="photo">
+              <img
+                src="{{ page.profile.home_image | prepend: '/assets/img/' | relative_url }}"
+                alt="{{ site.first_name }} {{ site.last_name }}"
+                width="520"
+                height="780"
+              >
+            </figure>
+          {% endif %}
+        </section>
+
+        <section>
+          <p class="cmd"><span class="ps">$</span>ls -t selected-work/</p>
+          {% for work in site.data.selected_work %}
+            <article class="proj">
+              <div class="scene">
+                <canvas class="dot-scene" data-scene="{{ work.scene }}" aria-hidden="true"></canvas>
+              </div>
+              {% if work.axis %}
+                <div class="legend axis">
+                  <span>{{ work.axis.past }}</span>
+                  <span class="now">{{ work.axis.now }}</span>
+                  <span>{{ work.axis.future }}</span>
+                </div>
+                <div class="legend after-axis">{{ work.legend }}</div>
+              {% else %}
+                <div class="legend">{{ work.legend }}</div>
+              {% endif %}
+              <div class="body">
+                <div class="head">
+                  <div class="meta">
+                    <span class="idx">0{{ forloop.index }}</span>
+                    {{- work.meta -}}
+                  </div>
+                  <h2>{{ work.title }}</h2>
+                  <p class="authors">
+                    {{ work.authors }}
+                    {% if work.authors_note %}
+                      <span class="note">{{ work.authors_note }}</span>
+                    {% endif %}
+                  </p>
+                </div>
+                <p class="blurb">{{ work.blurb }}</p>
+                <p class="links">
+                  {% for link in work.links %}
+                    <a href="{{ link.url }}">[{{ link.label }}]</a>
+                  {% endfor %}
+                  {% if work.links_note %}
+                    <span>[{{ work.links_note }}]</span>
+                  {% endif %}
+                </p>
+              </div>
+            </article>
+          {% endfor %}
+        </section>
+
+        <section id="publications">
+          <p class="cmd"><span class="ps">$</span>ls -t publications/</p>
+          <div class="pubs">
+            {% bibliography --template bib_terminal %}
+          </div>
+        </section>
+
+        <section>
+          <p class="cmd"><span class="ps">$</span>cat news.log</p>
+          <ul class="log">
+            {% assign news = site.news | reverse %}
+            {% for item in news %}
+              <li>
+                <span class="y">{{ item.date | date: '%Y-%m-%d' }}</span>
+                <span class="t">{{ item.content | remove: '<p>' | remove: '</p>' | emojify }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <p class="cmd" style="margin-top: 1.6rem"><span class="ps">$</span><span class="cursor"></span></p>
+        </section>
+      </main>
+
+      <footer class="foot">
+        © {{ site.time | date: '%Y' }}
+        {{ site.first_name }}
+        {{ site.last_name }} · last updated {{ site.time | date: '%Y-%m-%d' }}
+      </footer>
+    </div>
+
+    <script defer src="{{ '/assets/terminal/dot-scenes.js' | relative_url | bust_file_cache }}"></script>
+  </body>
+</html>

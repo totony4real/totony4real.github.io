@@ -1,0 +1,70 @@
+# The papers shown with an animated scene on the homepage (_layouts/terminal.liquid).
+# scene: which animation to play; the names are defined in assets/terminal/dot-scenes.js.
+# legend / axis: the line of explanation under the animation. Small HTML is allowed:
+#   <i class="k-n"> green, <i class="k-o"> orange, <i class="k-b"> blue, <i class="k-w"> white, <i class="k-g"> grey.
+
+- scene: rda
+  meta: ICLR 2027 · first author
+  title: Rolling Diffusion Data Assimilation
+  authors: "<b>Weibin Chen*</b>, Taos Transue*, Bohan Chen, Hong Zhang, Bao Wang, So Takao"
+  authors_note: "* equal contribution"
+  axis:
+    past: "&lt;-- history: clean, can be revised"
+    now: "now"
+    future: "forecast: still noisy --&gt;"
+  legend: >-
+    <i class="k-n">stations</i> and <i class="k-o">satellite tracks</i> are the observations in each frame
+    &nbsp;·&nbsp; each step, a noisy frame rolls in to "now", all observations in the window are used together,
+    and a <i class="k-b">ripple</i> revises the past
+  blurb: >-
+    Forecasting and data assimilation in one generative model. A rolling diffusion model forecasts a window of
+    future states; observations guide its denoising, so each step draws an ensemble from an approximate Bayesian
+    filtering posterior and revises the recent past as new data arrive. It needs far fewer network evaluations
+    than restarting from noise each step, and an idealised version comes with a bound on the gap to the exact
+    filter. From Lorenz-63 to global ERA5 weather, it matches or outperforms ensemble Kalman, particle and
+    diffusion-based filters.
+  links: []
+  links_note: "paper: soon"
+
+- scene: drf
+  meta: ICLR 2025 · first author
+  title: Deep Random Features
+  authors: "<b>Weibin Chen</b>, Azhir Mahmood, Michel Tsamados, So Takao"
+  legend: >-
+    <i class="k-w">white lines</i>: satellite tracks, laid first &nbsp;·&nbsp; <i class="k-b">blue</i> to
+    <i class="k-o">orange</i>: the whole field, then filled in from them &nbsp;·&nbsp;
+    <i class="k-g">grey flicker</i>: not known yet
+  blurb: >-
+    Bayesian reconstruction of a full spatiotemporal field from sparse, noisy measurements. The field is a deep
+    network whose layers carry the prior of a stationary Gaussian process, on the plane or the sphere, through
+    random features. It keeps the fine detail a deep GP can model but trains with mini-batch gradient descent,
+    so it scales to millions of observations without inducing points. Uncertainty from variational inference
+    and deep ensembles is checked with NLPD and CRPS. Applied to satellite altimetry at local and global scales.
+  links:
+    - label: paper
+      url: https://openreview.net/forum?id=OD1MV7vf41
+    - label: arxiv
+      url: https://arxiv.org/abs/2412.11350
+    - label: code
+      url: https://github.com/totony4real/DeepRandomFeatures
+
+- scene: seaice
+  meta: Frontiers in Remote Sensing 2024 · first author
+  title: Sea-Ice Classification from Sentinel-3
+  authors: "<b>Weibin Chen</b>, Michel Tsamados, Rosemary Willatt, So Takao, …, Marc Peter Deisenroth"
+  authors_note: "17 authors; all are listed under publications"
+  legend: >-
+    <i class="k-o">orange dot</i>: the satellite &nbsp;·&nbsp; <i class="k-w">line on the ice</i>: altimeter
+    labels along its track &nbsp;·&nbsp; colour spreading out: every pixel classified,
+    <i class="k-b">ice</i> or <i class="k-o">lead</i>
+  blurb: >-
+    Learning from real satellite observations when the labels are imperfect. Each pixel of Sentinel-3 optical
+    imagery is classified as sea ice or lead (a crack of open water), with labels taken from the radar altimeter
+    on the same satellite instead of manual annotation. Comparing a Vision Transformer, a CNN and classical
+    methods showed that the model with the best held-out accuracy was not the one that mapped whole images best,
+    so accuracy on noisy labels has to be checked against the full picture.
+  links:
+    - label: paper
+      url: https://www.frontiersin.org/articles/10.3389/frsen.2024.1401653/full
+    - label: code
+      url: https://github.com/totony4real/Vit-Sea-ice-and-lead-classifier

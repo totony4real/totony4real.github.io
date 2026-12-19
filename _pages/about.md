@@ -1,12 +1,16 @@
 ---
-layout: about
+layout: terminal
 title: about
 permalink: /
 subtitle: PhD Student @ <a href='https://www.ucl.ac.uk/'>University College London</a>. London, UK.
+description: >-
+  Weibin Chen is a PhD student at University College London working on probabilistic machine learning:
+  Bayesian inference and generative models for forecasting and inverse problems in physical systems.
 
 profile:
   align: right
   image: prof_pic.jpg
+  home_image: prof_pic_home.jpg # a small copy of the photo, shown on the homepage
   image_circular: false # crops the image to make it circular
   # more_info: >
   #   <p>555 your office number</p>
@@ -20,6 +24,6 @@ social: true # includes social icons at the bottom of the page
 
 I am currently a PhD student in the [Data Intensive Science CDT](https://www.ucl.ac.uk/data-intensive-science-industry) at University College London (UCL). I’m supervised by **Dr Michel Tsamados**, **Dr Rosemary Willatt** and **Dr So Takao**.
 
-Before my PhD, I completed my undergraduate degree in the Department of Statistical Science at UCL. My undergraduate thesis is about **Graph-Based Semi-Supervised Learning with (Bi-) Harmonic Functions and Gaussian Random Fields**. It included **active learning**: choosing which labels to query gave higher accuracy with fewer labels than random querying.
+My research is in **probabilistic machine learning**. I work on **Bayesian inference** and **generative models** for forecasting and inverse problems in physical systems. In particular, I develop **diffusion models** for probabilistic forecasting and **data assimilation**, and scalable **Gaussian processes** for reconstructing spatiotemporal fields. These methods learn from sparse, noisy observations and quantify uncertainty, with applications in weather, climate and polar satellite observation.
 
-My research is in **probabilistic machine learning**. I work on **Bayesian inference** and **generative models** for inverse problems in physical systems: scalable **Gaussian processes**, **diffusion models** and **data assimilation**. These methods learn from sparse, noisy observations and quantify uncertainty, with applications in polar satellite observation, weather and climate.
+Before my PhD, I completed my undergraduate degree in the Department of Statistical Science at UCL. My thesis was on graph-based **semi-supervised learning** with (bi-)harmonic functions and Gaussian random fields: learning from data where only a few points are labelled, and using **active learning** to choose which points to label next.
