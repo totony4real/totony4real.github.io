@@ -23,8 +23,13 @@
     than restarting from noise each step, and an idealised version comes with a bound on the gap to the exact
     filter. From Lorenz-63 to global ERA5 weather, it matches or outperforms ensemble Kalman, particle and
     diffusion-based filters.
-  links: []
-  links_note: "paper: soon"
+  links:
+    - label: paper
+      url: https://openreview.net/forum?id=8CVIvzSXBD
+    - label: arxiv
+      url: https://arxiv.org/abs/2612.37501
+    - label: code
+      url: https://github.com/totony4real/RDA
 
 - scene: drf
   meta: ICLR 2025 · first author

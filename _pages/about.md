@@ -22,7 +22,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am currently a PhD student in the [Data Intensive Science CDT](https://www.ucl.ac.uk/data-intensive-science-industry) at University College London (UCL). I’m supervised by **Dr Michel Tsamados**, **Dr Rosemary Willatt** and **Dr So Takao**.
+I am currently a PhD student in the [Data Intensive Science CDT](https://www.ucl.ac.uk/data-intensive-science-industry) at University College London (UCL). I’m supervised by **Prof Michel Tsamados**, **Dr Rosemary Willatt** and **Dr So Takao**.
 
 My research is in **probabilistic machine learning**. I work on **Bayesian inference** and **generative models** for forecasting and inverse problems in physical systems. In particular, I develop **diffusion models** for probabilistic forecasting and **data assimilation**, and scalable **Gaussian processes** for reconstructing spatiotemporal fields. These methods learn from sparse, noisy observations and quantify uncertainty, with applications in weather, climate and polar satellite observation.
 
