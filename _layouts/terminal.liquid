@@ -55,6 +55,9 @@
               {% if socials.linkedin_username %}
                 <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}">[linkedin]</a>
               {% endif %}
+              {% if page.alphaxiv_url %}
+                <a href="{{ page.alphaxiv_url }}" rel="me">[alphaxiv]</a>
+              {% endif %}
             </p>
           </div>
           {% if page.profile.home_image %}
