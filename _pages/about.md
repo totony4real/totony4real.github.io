@@ -3,6 +3,7 @@ layout: terminal
 title: about
 permalink: /
 subtitle: PhD Student @ <a href='https://www.ucl.ac.uk/'>University College London</a>. London, UK.
+personal_email: japi9008@gmail.com # shown under links on the homepage
 alphaxiv_url: https://www.alphaxiv.org/@weibin-chen # shown under links on the homepage
 description: >-
   Weibin Chen is a PhD student at University College London working on probabilistic machine learning:

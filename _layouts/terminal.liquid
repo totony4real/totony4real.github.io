@@ -46,6 +46,9 @@
               {% if socials.email %}
                 <a href="mailto:{{ socials.email | encode_email }}">[email]</a>
               {% endif %}
+              {% if page.personal_email %}
+                <a href="mailto:{{ page.personal_email | encode_email }}">[personal email]</a>
+              {% endif %}
               {% if socials.scholar_userid %}
                 <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">[scholar]</a>
               {% endif %}
